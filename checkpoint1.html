@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant / Shopping Cart</title>
+
+    <!-- Font Awesome for trash & heart icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <!-- Your stylesheet -->
+    <link rel="stylesheet" href="checkpoint1.css" />
+    <style>
+      /* small helpers in case you want them inline quickly */
+      .item {
+        border: 1px solid #ddd;
+        padding: 12px;
+        margin: 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .item img {
+        width: 110px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+      .btnPlus,
+      .btnMoins {
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-left: 12px;
+        align-items: center;
+      }
+      .btn-like {
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .btn-like.liked {
+        color: #e63946;
+      } /* red heart when liked */
+      .btn-delete {
+        cursor: pointer;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <nav class="navbar navbar-light bg-light">
+      <a class="navbar-brand" href="#">My Restaurant</a>
+      <div>
+        <a href="#Home">Home</a> | <a href="#Menu">Menu</a> |
+        <a href="#About Us">About Us</a> |
+        <a href="#Contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div
+      id="Home"
+      class="text-center py-5"
+      style="background-color: #333; color: white"
+    >
+      <div id="center"><h1>Welcome to Delicious Eats</h1></div>
+      <img
+        id="img1"
+        src="all.jpg"
+        class="img-fluid w-100 mb-3"
+        alt="Hero Image"
+      />
+    </div>
+
+    <!-- Total display -->
+    <h3>Total: $<span id="total">0</span></h3>
+
+    <!-- Menu / Cart items -->
+    <div id="Menu" class="container">
+      <div class="row">
+        <!-- Burgers -->
+        <div class="card">
+          <h3>🍔 Burgers</h3>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Classic Burger</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">10</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Cheese Burger</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">12</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Bacon Burger</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">40</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pizzas -->
+        <div class="card">
+          <h3>🍕 Pizzas</h3>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Margherita</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">10</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Pepperoni</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">20</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Veggie Pizza</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">50</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">BBQ Chicken</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">25</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Salads -->
+        <div class="card">
+          <h3>🥗 Salads</h3>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Caesar Salad</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">25.4</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">creek Salad</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">60</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Garden Salad</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">7</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+
+          <div class="item card">
+            <div class="meta">
+              <h5 class="card-title name">Fruit Salad</h5>
+              <p class="card-text" data-price="10">
+                $<span class="price">60</span>
+              </p>
+            </div>
+            <div class="qty-controls">
+              <button class="btnMoins">-</button>
+              <span class="qte">0</span>
+              <button class="btnPlus">+</button>
+            </div>
+            <div class="actions">
+              <i class="fa-solid fa-trash fa-2xl btn-delete"></i>
+              <i class="fa-solid fa-heart fa-2xl btn-like"></i>
+            </div>
+          </div>
+        </div>
+        <!-- /Salads -->
+      </div>
+      <!-- /row -->
+    </div>
+    <!-- /Menu -->
+
+    <!-- About Us -->
+    <div id="About Us" class="container mt-5">
+      <div class="row">
+        <div class="col-md-6">
+          <img
+            id="img2"
+            src="big-family.jpg"
+            class="img-fluid rounded shadow"
+            alt="Family in restaurant"
+          />
+          <p id="p">
+            We are a family-owned restaurant serving fresh meals daily.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="text-center mt-5 p-3 bg-dark text-light">
+      <h5 id="h5">© 2025 My Restaurant</h5>
+      <br />
+      <a id="contact" href="#facebook" class="btn btn-link">🌐 Facebook</a> |
+      <a id="contact" href="#twitter" class="btn btn-link">🐦 Twitter</a> |
+      <a id="contact" href="#tiktok" class="btn btn-link">📱 TikTok</a>
+    </footer>
+
+    <!-- Script -->
+    <script src="sript.js"></script>
+  </body>
+</html>
